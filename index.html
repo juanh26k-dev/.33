@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EcoLogistix — Proyecto Formativo Entrega 02</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal: #1A7A6E;
+    --teal-bright: #3ECFBE;
+    --dark: #0d1210;
+    --mid: #1c2e2b;
+    --border: #1f3530;
+    --text: #c8d8d6;
+    --text-dim: #6b8a85;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--dark);
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 40px 20px;
+  }
+  .logo-area {
+    text-align: center;
+    margin-bottom: 48px;
+  }
+  .brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    font-weight: 900;
+    color: #fff;
+    letter-spacing: -1px;
+  }
+  .brand span { color: var(--teal-bright); }
+  .subtitle {
+    font-size: 13px;
+    color: var(--text-dim);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-top: 8px;
+  }
+  .divider {
+    width: 60px; height: 2px;
+    background: linear-gradient(90deg, var(--teal), var(--teal-bright));
+    margin: 16px auto 0;
+  }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(3, 280px);
+    gap: 16px;
+  }
+  .card {
+    background: var(--mid);
+    border: 1px solid var(--border);
+    padding: 32px 24px;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--teal), var(--teal-bright));
+    transform: scaleX(0);
+    transition: transform 0.3s;
+  }
+  .card:hover { border-color: var(--teal); transform: translateY(-4px); }
+  .card:hover::before { transform: scaleX(1); }
+  .card-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 52px;
+    font-weight: 700;
+    color: var(--teal-bright);
+    opacity: 0.15;
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+  .card-icon { font-size: 32px; margin-bottom: 14px; }
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 8px;
+    line-height: 1.2;
+  }
+  .card-desc {
+    font-size: 12.5px;
+    color: var(--text-dim);
+    line-height: 1.6;
+    font-weight: 300;
+  }
+  .card-arrow {
+    margin-top: 20px;
+    font-size: 12px;
+    color: var(--teal-bright);
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .footer-note {
+    margin-top: 40px;
+    font-size: 11px;
+    color: var(--text-dim);
+    text-align: center;
+    letter-spacing: 0.5px;
+  }
+  @media (max-width: 920px) {
+    .cards { grid-template-columns: 1fr; width: 100%; max-width: 340px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="logo-area">
+  <div class="brand">Eco<span>Logistix</span></div>
+  <div class="subtitle">Proyecto Formativo · Entrega No. 02</div>
+  <div class="divider"></div>
+</div>
+
+<div class="cards">
+  <a href="/proyecto/pagina_web.html" class="card">
+    <div class="card-num">01</div>
+    <div class="card-icon">🌐</div>
+    <div class="card-title">Página Web</div>
+    <div class="card-desc">Sitio funcional con menú de navegación, carrusel de 3 slides, sección de servicios, nosotros y contacto.</div>
+    <div class="card-arrow">Abrir →</div>
+  </a>
+  <a href="/proyecto/volante.html" class="card">
+    <div class="card-num">02</div>
+    <div class="card-icon">📄</div>
+    <div class="card-title">Volante Publicitario</div>
+    <div class="card-desc">Diseño A5 con identidad visual clara, estadísticas clave, servicios y datos de contacto de la empresa.</div>
+    <div class="card-arrow">Abrir →</div>
+  </a>
+  <a href="/proyecto/campana_publicitaria.html" class="card">
+    <div class="card-num">03</div>
+    <div class="card-icon">📢</div>
+    <div class="card-title">Campaña Publicitaria</div>
+    <div class="card-desc">Slogans, mensajes por canal (Instagram, WhatsApp, LinkedIn), propuesta de valor y hashtags estratégicos.</div>
+    <div class="card-arrow">Abrir →</div>
+  </a>
+</div>
+
+<div class="footer-note">INCAP · Instituto Colombiano de Aprendizaje · Mayo 2026</div>
+
+</body>
+</html>

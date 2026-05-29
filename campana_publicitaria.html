@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EcoLogistix — Campaña Publicitaria Inicial</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal: #1A7A6E;
+    --teal-bright: #3ECFBE;
+    --teal-dark: #0d4039;
+    --dark: #0d1210;
+    --dark2: #111918;
+    --mid: #1c2e2b;
+    --border: #1f3530;
+    --text: #c8d8d6;
+    --text-dim: #6b8a85;
+    --white: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--dark);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+  }
+
+  /* Page header */
+  .page-header {
+    background: linear-gradient(135deg, #0a1e1b 0%, var(--dark) 60%);
+    border-bottom: 1px solid var(--border);
+    padding: 60px 80px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .page-header::after {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(26,122,110,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .incap-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--mid);
+    border: 1px solid var(--border);
+    padding: 6px 14px;
+    font-size: 11px;
+    color: var(--teal-bright);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  .page-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 50px;
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.05;
+    margin-bottom: 16px;
+  }
+
+  .page-title em { color: var(--teal-bright); font-style: normal; }
+
+  .page-sub {
+    font-size: 15px;
+    color: var(--text-dim);
+    font-weight: 300;
+    line-height: 1.6;
+    max-width: 580px;
+  }
+
+  .teal-line {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--teal), var(--teal-bright), var(--teal), transparent);
+  }
+
+  /* Content */
+  .content { padding: 60px 80px; }
+
+  /* Section headers */
+  .sec-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 32px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .sec-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 40px;
+    font-weight: 700;
+    color: var(--teal-bright);
+    opacity: 0.3;
+    line-height: 1;
+  }
+
+  .sec-info {}
+
+  .sec-eyebrow {
+    font-size: 10px;
+    color: var(--teal-bright);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  .sec-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--white);
+  }
+
+  /* ─── PÚBLICO OBJETIVO ─── */
+  .audience-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 60px;
+  }
+
+  .audience-card {
+    background: var(--mid);
+    border: 1px solid var(--border);
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .audience-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--teal), var(--teal-bright));
+  }
+
+  .aud-icon { font-size: 28px; margin-bottom: 12px; }
+
+  .aud-type {
+    font-size: 11px;
+    color: var(--teal-bright);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+
+  .aud-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+
+  .aud-desc {
+    font-size: 12.5px;
+    color: var(--text-dim);
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  .aud-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 12px;
+  }
+
+  .tag {
+    background: var(--teal-dark);
+    border: 1px solid var(--border);
+    color: var(--teal-bright);
+    font-size: 10px;
+    padding: 3px 8px;
+    letter-spacing: 0.5px;
+  }
+
+  /* ─── SLOGANS ─── */
+  .slogans-section { margin-bottom: 60px; }
+
+  .slogan-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .slogan-card {
+    background: var(--mid);
+    border: 1px solid var(--border);
+    padding: 28px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s;
+  }
+
+  .slogan-card:hover { border-color: var(--teal); }
+
+  .slogan-card.featured {
+    grid-column: span 2;
+    background: linear-gradient(135deg, #0e3d35 0%, var(--mid) 100%);
+    border-color: var(--teal);
+  }
+
+  .slogan-channel {
+    font-size: 10px;
+    color: var(--teal-bright);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+
+  .slogan-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.25;
+    margin-bottom: 10px;
+  }
+
+  .slogan-card.featured .slogan-text {
+    font-size: 32px;
+  }
+
+  .slogan-text em { color: var(--teal-bright); font-style: italic; }
+
+  .slogan-why {
+    font-size: 12.5px;
+    color: var(--text-dim);
+    line-height: 1.6;
+    font-weight: 300;
+    border-top: 1px solid var(--border);
+    padding-top: 12px;
+    margin-top: 12px;
+  }
+
+  .slogan-why strong { color: var(--text); font-weight: 500; }
+
+  /* ─── MENSAJES POR CANAL ─── */
+  .messages-section { margin-bottom: 60px; }
+
+  .channel-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+  }
+
+  .channel-card {
+    background: var(--mid);
+    border: 1px solid var(--border);
+    padding: 24px;
+  }
+
+  .channel-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .channel-icon {
+    width: 36px; height: 36px;
+    background: var(--teal-dark);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+  }
+
+  .channel-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--white);
+  }
+
+  .channel-format {
+    font-size: 10px;
+    color: var(--text-dim);
+    margin-top: 2px;
+  }
+
+  .msg-block {
+    background: var(--dark);
+    border: 1px solid var(--border);
+    border-left: 2px solid var(--teal);
+    padding: 12px 14px;
+    margin-bottom: 10px;
+  }
+
+  .msg-label {
+    font-size: 9px;
+    color: var(--teal-bright);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+
+  .msg-text {
+    font-size: 12.5px;
+    color: var(--text);
+    line-height: 1.55;
+  }
+
+  .msg-text em { color: var(--teal-bright); font-style: normal; font-weight: 600; }
+
+  /* ─── PROPUESTA DE VALOR ─── */
+  .value-section { margin-bottom: 60px; }
+
+  .value-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .value-item {
+    background: var(--dark2);
+    padding: 28px 20px;
+    text-align: center;
+    transition: background 0.3s;
+  }
+
+  .value-item:hover { background: var(--mid); }
+
+  .value-emoji { font-size: 28px; margin-bottom: 12px; }
+
+  .value-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+
+  .value-desc {
+    font-size: 12px;
+    color: var(--text-dim);
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  /* ─── HASHTAGS ─── */
+  .hashtag-section { margin-bottom: 40px; }
+
+  .hashtag-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .hashtag {
+    background: var(--mid);
+    border: 1px solid var(--border);
+    color: var(--teal-bright);
+    font-size: 14px;
+    font-weight: 500;
+    padding: 8px 16px;
+    font-family: 'DM Sans', sans-serif;
+    transition: background 0.2s, border-color 0.2s;
+  }
+
+  .hashtag:hover { background: var(--teal-dark); border-color: var(--teal-bright); }
+
+  .hashtag.primary {
+    background: var(--teal-dark);
+    border-color: var(--teal);
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  /* ─── FOOTER ─── */
+  .doc-footer {
+    background: var(--dark2);
+    border-top: 1px solid var(--border);
+    padding: 28px 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: var(--text-dim);
+  }
+
+  .doc-footer strong { color: var(--teal-bright); }
+
+  @media (max-width: 900px) {
+    .page-header { padding: 40px 24px 32px; }
+    .page-title { font-size: 32px; }
+    .content { padding: 40px 24px; }
+    .audience-grid, .slogan-grid, .channel-grid, .value-grid { grid-template-columns: 1fr; }
+    .slogan-card.featured { grid-column: span 1; }
+    .doc-footer { flex-direction: column; gap: 8px; padding: 20px 24px; text-align: center; }
+  }
+</style>
+
+<style>
+.ecl-switcher {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 99999;
+  font-family: 'DM Sans', sans-serif;
+}
+.ecl-switcher-toggle {
+  width: 52px; height: 52px;
+  background: #1A7A6E;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 20px rgba(26,122,110,0.5);
+  transition: background 0.2s, transform 0.2s;
+  color: #fff;
+  font-size: 20px;
+}
+.ecl-switcher-toggle:hover { background: #3ECFBE; transform: scale(1.08); }
+.ecl-switcher-menu {
+  position: absolute;
+  bottom: 62px; right: 0;
+  background: #111918;
+  border: 1px solid #1f3530;
+  min-width: 220px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+}
+.ecl-switcher-menu.open { display: flex; }
+.ecl-switcher-menu a {
+  padding: 13px 18px;
+  color: #c8d8d6;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  border-bottom: 1px solid #1f3530;
+  display: flex; align-items: center; gap: 10px;
+  transition: background 0.15s, color 0.15s;
+}
+.ecl-switcher-menu a:last-child { border-bottom: none; }
+.ecl-switcher-menu a:hover { background: #1c2e2b; color: #3ECFBE; }
+.ecl-switcher-menu a.active { background: #1A7A6E; color: #fff; }
+.ecl-switcher-menu a .ecl-icon { font-size: 16px; width: 22px; text-align: center; }
+.ecl-switcher-menu .ecl-menu-header {
+  padding: 10px 18px;
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #3ECFBE;
+  font-weight: 600;
+  border-bottom: 1px solid #1f3530;
+  background: #0d1210;
+}
+</style>
+</head>
+<body>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <div class="incap-badge">
+    <span>▣</span>
+    INCAP · Proyecto Formativo · Entrega No. 02
+  </div>
+  <div class="page-title">Campaña<br><em>Publicitaria</em><br>Inicial</div>
+  <div class="page-sub">
+    Estrategia de comunicación para EcoLogistix — Slogans, mensajes y propuesta de valor diseñados para conectar con el público objetivo y posicionar la marca en el mercado logístico colombiano.
+  </div>
+</div>
+
+<div class="teal-line"></div>
+
+<div class="content">
+
+  <!-- 1. PÚBLICO OBJETIVO -->
+  <div class="sec-header">
+    <div class="sec-num">01</div>
+    <div class="sec-info">
+      <div class="sec-eyebrow">Segmentación</div>
+      <div class="sec-title">Público Objetivo</div>
+    </div>
+  </div>
+
+  <div class="audience-grid">
+    <div class="audience-card">
+      <div class="aud-icon">🏪</div>
+      <div class="aud-type">Segmento A · Primario</div>
+      <div class="aud-name">PYMES y Comercios Locales</div>
+      <div class="aud-desc">Propietarios de negocios en Medellín y área metropolitana que necesitan distribución confiable y económica de sus productos. Dolor principal: incumplimientos de entrega que afectan su reputación.</div>
+      <div class="aud-tags">
+        <span class="tag">30–50 años</span>
+        <span class="tag">Medellín</span>
+        <span class="tag">B2B</span>
+        <span class="tag">WhatsApp</span>
+      </div>
+    </div>
+    <div class="audience-card">
+      <div class="aud-icon">🛒</div>
+      <div class="aud-type">Segmento B · Secundario</div>
+      <div class="aud-name">Tiendas de E-commerce</div>
+      <div class="aud-desc">Emprendedores digitales y tiendas en línea (Instagram, TikTok Shop, Mercado Libre) que buscan una operadora logística ágil que mejore su experiencia post-venta y sus reseñas.</div>
+      <div class="aud-tags">
+        <span class="tag">22–38 años</span>
+        <span class="tag">Digital nativo</span>
+        <span class="tag">Redes sociales</span>
+        <span class="tag">Crecimiento</span>
+      </div>
+    </div>
+    <div class="audience-card">
+      <div class="aud-icon">🏢</div>
+      <div class="aud-type">Segmento C · Corporativo</div>
+      <div class="aud-name">Empresas con Logística Regular</div>
+      <div class="aud-desc">Compañías medianas con necesidad de distribución periódica a clientes o puntos de venta. Valoran la trazabilidad, los informes de gestión y la atención empresarial personalizada.</div>
+      <div class="aud-tags">
+        <span class="tag">Corporativo</span>
+        <span class="tag">Contratos</span>
+        <span class="tag">LinkedIn</span>
+        <span class="tag">KPIs</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. SLOGANS -->
+  <div class="sec-header">
+    <div class="sec-num">02</div>
+    <div class="sec-info">
+      <div class="sec-eyebrow">Identidad verbal</div>
+      <div class="sec-title">Slogans y Frases Clave</div>
+    </div>
+  </div>
+
+  <div class="slogans-section">
+    <div class="slogan-grid">
+
+      <div class="slogan-card featured">
+        <div class="slogan-channel">★ Slogan Principal · Marca</div>
+        <div class="slogan-text">"Entregamos <em>Confianza</em> y Velocidad."</div>
+        <div class="slogan-why">El slogan oficial de EcoLogistix sintetiza los dos valores más críticos para el cliente logístico: la <strong>certeza de que llegará</strong> y la <strong>agilidad en la entrega</strong>. Es memorable, directo y diferenciador.</div>
+      </div>
+
+      <div class="slogan-card">
+        <div class="slogan-channel">📱 Redes sociales · Enganche emocional</div>
+        <div class="slogan-text">"Tu paquete llega. <em>Siempre.</em>"</div>
+        <div class="slogan-why">Refuerza la promesa de confiabilidad con una afirmación absoluta. Ideal para reels, stories y posts de resultado de entrega. Genera tranquilidad y contrasta con el dolor de las entregas fallidas.</div>
+      </div>
+
+      <div class="slogan-card">
+        <div class="slogan-channel">💼 B2B · Propuesta de valor empresarial</div>
+        <div class="slogan-text">"Tu logística, <em>nuestro compromiso.</em>"</div>
+        <div class="slogan-why">Orientado a clientes corporativos. Transmite asociación estratégica y responsabilidad compartida. Funciona en presentaciones comerciales, correos y LinkedIn.</div>
+      </div>
+
+      <div class="slogan-card">
+        <div class="slogan-channel">🚀 E-commerce · Público joven digital</div>
+        <div class="slogan-text">"Vende más. <em>Nosotros entregamos.</em>"</div>
+        <div class="slogan-why">Habla el lenguaje del emprendedor digital: su foco está en vender, EcoLogistix resuelve la parte complicada. Funciona en anuncios de Instagram y TikTok para tiendas online.</div>
+      </div>
+
+      <div class="slogan-card">
+        <div class="slogan-channel">⚡ Urgencia · Campañas de temporada</div>
+        <div class="slogan-text">"Rápido no es suficiente. <em>Tiene que ser seguro.</em>"</div>
+        <div class="slogan-why">Diferencia a EcoLogistix de competidores que prometen velocidad pero fallan en cuidado. Ideal para fechas pico: Navidad, Hot Sale, Día de las Madres.</div>
+      </div>
+
+      <div class="slogan-card">
+        <div class="slogan-channel">🌱 Posicionamiento · Sostenibilidad</div>
+        <div class="slogan-text">"Logística que <em>cuida</em> lo que importa."</div>
+        <div class="slogan-why">Evoca responsabilidad con el producto, el cliente y el medio ambiente. Conecta con el significado del prefijo "Eco" en la marca y proyecta valores de sostenibilidad empresarial.</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 3. MENSAJES POR CANAL -->
+  <div class="sec-header">
+    <div class="sec-num">03</div>
+    <div class="sec-info">
+      <div class="sec-eyebrow">Comunicación multicanal</div>
+      <div class="sec-title">Mensajes por Canal Digital</div>
+    </div>
+  </div>
+
+  <div class="messages-section">
+    <div class="channel-grid">
+
+      <div class="channel-card">
+        <div class="channel-header">
+          <div class="channel-icon">📸</div>
+          <div>
+            <div class="channel-name">Instagram</div>
+            <div class="channel-format">Posts · Stories · Reels</div>
+          </div>
+        </div>
+        <div class="msg-block">
+          <div class="msg-label">Post de presentación</div>
+          <div class="msg-text">🚚 ¿Cansado de que tus envíos fallen? En <em>EcoLogistix</em> el 93% de nuestras entregas llegan a tiempo. Porque tu reputación merece una logística que nunca falla. 📦✅<br><br>#EcoLogistix #LogísticaMedellín</div>
+        </div>
+        <div class="msg-block">
+          <div class="msg-label">Story de testimonio</div>
+          <div class="msg-text">⭐ "Desde que uso EcoLogistix mis clientes nunca más se quejan por entregas tarde." — Sebastián V., tienda online 🛍️<br>¡Únete a más de <em>128 empresas</em> que ya confían en nosotros!</div>
+        </div>
+      </div>
+
+      <div class="channel-card">
+        <div class="channel-header">
+          <div class="channel-icon">💬</div>
+          <div>
+            <div class="channel-name">WhatsApp Business</div>
+            <div class="channel-format">Mensajes · Estados · Catálogo</div>
+          </div>
+        </div>
+        <div class="msg-block">
+          <div class="msg-label">Mensaje de prospección</div>
+          <div class="msg-text">Hola 👋 Soy Juan de <em>EcoLogistix</em>. Ayudamos a negocios como el tuyo a entregar sus pedidos a tiempo y con tracking en vivo. ¿Te gustaría una cotización gratuita? ¡Respondemos en menos de 2 horas!</div>
+        </div>
+        <div class="msg-block">
+          <div class="msg-label">Estado / Campaña</div>
+          <div class="msg-text">📦 ¡3.840 entregas este mes y contando! Tu negocio podría ser el próximo en crecer con <em>EcoLogistix</em>. Escríbenos hoy → 304 422 6707</div>
+        </div>
+      </div>
+
+      <div class="channel-card">
+        <div class="channel-header">
+          <div class="channel-icon">💼</div>
+          <div>
+            <div class="channel-name">LinkedIn</div>
+            <div class="channel-format">Posts profesionales · Artículos</div>
+          </div>
+        </div>
+        <div class="msg-block">
+          <div class="msg-label">Post corporativo</div>
+          <div class="msg-text">En <em>EcoLogistix</em> creemos que una empresa logística no solo transporta paquetes: transporta promesas. Por eso nuestro margen neto del 42.7% refleja no solo eficiencia, sino una propuesta de valor sólida para nuestros clientes.</div>
+        </div>
+        <div class="msg-block">
+          <div class="msg-label">Propuesta de alianza</div>
+          <div class="msg-text">¿Tu empresa necesita un aliado logístico confiable en Medellín? En <em>EcoLogistix</em> ofrecemos integración operativa, reporting mensual y atención empresarial dedicada. Conversemos. 📊</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 4. PROPUESTA DE VALOR -->
+  <div class="sec-header">
+    <div class="sec-num">04</div>
+    <div class="sec-info">
+      <div class="sec-eyebrow">Diferenciadores</div>
+      <div class="sec-title">Propuesta de Valor Única</div>
+    </div>
+  </div>
+
+  <div class="value-section">
+    <div class="value-grid">
+      <div class="value-item">
+        <div class="value-emoji">⚡</div>
+        <div class="value-name">Velocidad</div>
+        <div class="value-desc">Rutas optimizadas y flota ágil para tiempos de entrega competitivos en toda el área metropolitana.</div>
+      </div>
+      <div class="value-item">
+        <div class="value-emoji">🔒</div>
+        <div class="value-name">Confianza</div>
+        <div class="value-desc">93% de entregas a tiempo con seguimiento en tiempo real. Tu cliente sabe dónde está su paquete siempre.</div>
+      </div>
+      <div class="value-item">
+        <div class="value-emoji">📊</div>
+        <div class="value-name">Transparencia</div>
+        <div class="value-desc">Reportes mensuales, KPIs compartidos y comunicación proactiva ante cualquier novedad operativa.</div>
+      </div>
+      <div class="value-item">
+        <div class="value-emoji">🌱</div>
+        <div class="value-name">Responsabilidad</div>
+        <div class="value-desc">Compromiso ambiental y social en nuestras operaciones. Logística que cuida el negocio y el entorno.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. HASHTAGS -->
+  <div class="sec-header">
+    <div class="sec-num">05</div>
+    <div class="sec-info">
+      <div class="sec-eyebrow">Posicionamiento digital</div>
+      <div class="sec-title">Hashtags y Palabras Clave</div>
+    </div>
+  </div>
+
+  <div class="hashtag-section">
+    <div class="hashtag-cloud">
+      <div class="hashtag primary">#EcoLogistix</div>
+      <div class="hashtag primary">#EntregamosConfianza</div>
+      <div class="hashtag">#LogísticaMedellín</div>
+      <div class="hashtag">#ÚltimaMilla</div>
+      <div class="hashtag">#EnvíosSegurosColombia</div>
+      <div class="hashtag">#LogísticaEmpresarial</div>
+      <div class="hashtag">#EntregaATiempo</div>
+      <div class="hashtag">#EcommerceColombia</div>
+      <div class="hashtag">#PymesMedellín</div>
+      <div class="hashtag">#DistribuciónUrbana</div>
+      <div class="hashtag">#TrackingEnVivo</div>
+      <div class="hashtag">#LogísticaSostenible</div>
+      <div class="hashtag">#NegociosLocales</div>
+      <div class="hashtag">#MiEnvíoSeguro</div>
+    </div>
+  </div>
+
+</div>
+
+<div class="teal-line"></div>
+
+<div class="doc-footer">
+  <div><strong>EcoLogistix</strong> — Campaña Publicitaria Inicial · Entrega No. 02</div>
+  <div>INCAP · Instituto Colombiano de Aprendizaje · Mayo 2025</div>
+</div>
+
+
+<div class="ecl-switcher">
+  <div class="ecl-switcher-menu" id="eclMenu">
+    <div class="ecl-menu-header">EcoLogistix · Entrega 02</div>
+    <a href="index.html"><span class="ecl-icon">🏠</span> Inicio</a>
+    <a href="pagina_web.html" id="lnk-web"><span class="ecl-icon">🌐</span> Página Web</a>
+    <a href="volante.html" id="lnk-vol"><span class="ecl-icon">📄</span> Volante Publicitario</a>
+    <a href="campana_publicitaria.html" id="lnk-camp"><span class="ecl-icon">📢</span> Campaña Publicitaria</a>
+  </div>
+  <button class="ecl-switcher-toggle" onclick="document.getElementById('eclMenu').classList.toggle('open')" title="Cambiar vista">☰</button>
+</div>
+<script>
+(function(){
+  var p = window.location.pathname.split('/').pop();
+  var map = {'pagina_web.html':'lnk-web','volante.html':'lnk-vol','campana_publicitaria.html':'lnk-camp'};
+  if(map[p]) document.getElementById(map[p]).classList.add('active');
+  document.addEventListener('click', function(e){
+    var m = document.getElementById('eclMenu');
+    if(m.classList.contains('open') && !e.target.closest('.ecl-switcher')) m.classList.remove('open');
+  });
+})();
+</script>
+
+</body>
+</html>
